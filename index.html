@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A modernized workspace management platform with to-do list and contact features." />
+  <title>WorkSpace — Modern Task Management</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="mouse-gradient"></div>
+
+  <header class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="#hero" aria-label="WorkSpace home">
+        <span class="logo">T<span class="accent">S</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#todo" class="nav-link">To-Do List</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="wrap hero-wrap">
+        <h1 class="hero-title">
+          <span class="big">Welcome,</span>
+          <span class="big accent">WorkSpace</span>
+          <span class="big">Here</span>
+        </h1>
+        <p class="hero-sub">
+          Manage your tasks, track your progress, and stay organized with our modern workspace platform.
+        </p>
+
+        <div class="hero-cta">
+          <button id="gotoTodo" class="btn btn--primary" aria-label="Navigate to To-Do List section">
+            Try To-Do List
+          </button>
+          <button id="gotoContact" class="btn btn--outline" aria-label="Navigate to Contact Form section">
+            Contact Form
+          </button>
+        </div>
+
+        <div class="hero-arrow" id="heroArrow" role="button" tabindex="0" title="Scroll down" aria-label="Scroll to next section">
+          ↓
+        </div>
+      </div>
+    </section>
+
+    <section id="todo" class="section light-section">
+      <div class="wrap section-wrap">
+        <h2 class="section-title"><span class="accent">Dynamic</span> To-Do List</h2>
+        <p class="section-sub">Add, manage, and track your tasks with ease</p>
+
+        <div class="card todo-card" aria-live="polite" aria-label="To-do list">
+      
+          <div class="todo-controls">
+            <input 
+              id="taskInput" 
+              type="text" 
+              placeholder="Enter a new task..." 
+              aria-label="New task input"
+            />
+            <button id="addTaskBtn" class="btn btn--icon" aria-label="Add new task">
+              ＋
+            </button>
+          </div>
+
+          <ul id="taskList" class="task-list" aria-label="Tasks">
+            <li class="empty">No tasks yet. Add one to get started!</li>
+          </ul>
+          <div class="todo-actions">
+            <span id="todoCount">0 tasks</span>
+            <div>
+              <button id="clearCompleted" class="btn btn--ghost btn--small" aria-label="Clear completed tasks">
+                Clear Completed
+              </button>
+              <button id="clearAll" class="btn btn--ghost btn--small" aria-label="Clear all tasks">
+                Clear All
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section light-section">
+      <div class="wrap section-wrap">
+        <h2 class="section-title">Contact <span class="accent">Form</span></h2>
+        <p class="section-sub">Send us a message — form validation included</p>
+
+        <form id="contactForm" class="card contact-card" novalidate>
+          <label class="form-label">
+            <span class="label-title">Full Name</span>
+            <input id="name" type="text" placeholder="Your name" />
+            <small class="error" id="nameError" aria-live="assertive"></small>
+          </label>
+
+          <label class="form-label">
+            <span class="label-title">Email Address</span>
+            <input id="email" type="email" placeholder="you@example.com" />
+            <small class="error" id="emailError" aria-live="assertive"></small>
+          </label>
+
+          <label class="form-label">
+            <span class="label-title">Message</span>
+            <textarea id="message" rows="5" placeholder="Your message here..."></textarea>
+            <small class="error" id="msgError" aria-live="assertive"></small>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--large">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-wrap">
+      <div>Made by <strong>Tushar Sharma</strong> • Web-Dev Intern @Apex Planet</div>
+      <div>
+        <a href="#hero" class="footer-link">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
